@@ -147,6 +147,10 @@ export async function startNextcloud(branch = 'master', mountApp: boolean | stri
 				Binds: mounts.length > 0 ? mounts : undefined,
 				PortBindings,
 				PublishAllPorts: autoExposePort,
+				// SELinux would deny the container access to the bind mounts, as they are not
+				// labeled for containers. Relabeling them (`:z`) would change the files on the host,
+				// so the confinement is disabled for this test container instead.
+				SecurityOpt: ['label=disable'],
 				// Mount data directory in RAM for faster IO
 				Mounts: [{
 					Target: '/var/www/html/data',
