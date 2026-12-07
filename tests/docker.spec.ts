@@ -19,10 +19,20 @@ describe('Docker: Pre-installation of apps', async () => {
 		await docker.getVolume('apps_writable').remove()
 	})
 
+	await test('Additional apps: apps that are part of the server are not cloned', async () => {
+		const container = getContainer()
+		// the viewer is a standalone app up to Nextcloud 35, since Nextcloud 36 it is part of the server
+		const { stdout } = await runOcc(['app:getpath', 'viewer'], { container })
+		expect.equal(stdout.trim(), '/var/www/html/apps/viewer')
+		const { exitCode } = await runExec(['test', '-e', 'apps-writable/viewer'], { container, failOnError: false })
+		expect.notEqual(exitCode, 0, 'Viewer app should not be cloned')
+	})
+
 	await test('Additional apps: Default mapping works', async () => {
 		const container = getContainer()
+		// notifications follows the server branches, so it is cloned from its default branch for master
 		// this must not throw
-		await runExec(['file', '-f', 'apps-writable/viewer/appinfo/info.xml'], { container, failOnError: true })
+		await runExec(['file', '-f', 'apps-writable/notifications/appinfo/info.xml'], { container, failOnError: true })
 	})
 
 	await test('Additional apps: Mapping "main" branches', async () => {

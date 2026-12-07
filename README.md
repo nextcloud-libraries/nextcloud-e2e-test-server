@@ -67,7 +67,7 @@ export default defineConfig({
 					return ip
 				})
 				.then(waitOnNextcloud)
-				// configure Nextcloud, also install and enable the `viewer` app
+				// configure Nextcloud, also install and enable the `viewer` app (part of the server since Nextcloud 36)
 				.then(() => configureNextcloud(['viewer']))
 				.then(() => {
 					return config

@@ -23,7 +23,7 @@ const COMPOSER_HOME = '/tmp/composer-home'
  * Shipped apps that are missing from the server image are cloned and their Composer dependencies
  * are installed. Set `NEXTCLOUD_E2E_COMPOSER_VERSION` to pin the Composer version used for that.
  *
- * @param apps List of default apps to install (default is ['viewer'])
+ * @param apps List of default apps to install (default is ['viewer'], which is part of the server since Nextcloud 36)
  * @param vendoredBranch The branch used for vendored apps, should match server (defaults to latest branch used for `startNextcloud` or fallsback to `master`)
  * @param container Optional server container to use (defaults to current container)
  */
