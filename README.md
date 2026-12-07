@@ -77,6 +77,13 @@ export default defineConfig({
 })
 ```
 
+## Container engine
+
+The container is managed through the Docker API socket, by default `/var/run/docker.sock`.
+If that socket does not exist, the socket of rootless Podman (`$XDG_RUNTIME_DIR/podman/podman.sock`) is used,
+which is available once you enabled it with `systemctl --user enable --now podman.socket`.
+To use any other socket, set its path in the `DOCKER_SOCKET` environment variable.
+
 ## Getting the server log
 
 The server's `data` directory is mounted as a tmpfs and the container is removed after the run,
