@@ -25,46 +25,46 @@
   "author": "Nextcloud GmbH and Nextcloud contributors",
   "exports": {
     "./commands": {
-      "types": "./dist/commands/index.d.ts",
+      "types": "./dist/commands.d.mts",
       "import": "./dist/commands.mjs",
       "require": "./dist/commands.cjs"
     },
     "./selectors": {
-      "types": "./dist/selectors/index.d.ts",
+      "types": "./dist/selectors.d.mts",
       "import": "./dist/selectors.mjs",
       "require": "./dist/selectors.cjs"
     },
     "./docker": {
-      "types": "./dist/docker/index.d.ts",
+      "types": "./dist/docker.d.mts",
       "import": "./dist/docker.mjs",
       "require": "./dist/docker.cjs"
     },
     "./cypress": {
-      "types": "./dist/cypress.d.ts",
+      "types": "./dist/cypress.d.mts",
       "import": "./dist/cypress.mjs",
       "require": "./dist/cypress.cjs"
     },
     "./playwright": {
-      "types": "./dist/playwright.d.ts",
+      "types": "./dist/playwright.d.mts",
       "import": "./dist/playwright.mjs",
       "require": "./dist/playwright.cjs"
     },
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./dist/index.d.mts",
       "import": "./dist/index.cjs",
       "require": "./dist/index.cjs"
     }
   },
   "main": "dist/index.cjs",
   "module": "dist/index.cjs",
-  "types": "dist/index.d.ts",
+  "types": "dist/index.d.mts",
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "vite --mode production build",
+    "build": "vite --mode production build && LIBRARY_FORMAT=cjs vite --mode production build",
     "build:doc": "typedoc --out dist/doc lib/commands lib/selectors/index.ts lib && touch dist/doc/.nojekyll",
-    "build:instrumented": "vite --mode instrumented build",
+    "build:instrumented": "vite --mode instrumented build && LIBRARY_FORMAT=cjs vite --mode instrumented build",
     "cypress": "npm run cypress:e2e",
     "cypress:e2e": "cypress run --e2e",
     "cypress:gui": "cypress open",
@@ -88,7 +88,7 @@
   },
   "devDependencies": {
     "@nextcloud/eslint-config": "^9.0.0",
-    "@nextcloud/vite-config": "^2.5.4",
+    "@nextcloud/vite-config": "^3.0.0-beta.2",
     "@playwright/test": "^1.61.1",
     "@types/cypress": "^1.1.6",
     "@types/dockerode": "^4.0.1",
@@ -102,7 +102,7 @@
     "tslib": "^2.6.2",
     "typedoc": "^0.28.0",
     "typescript": "^6.0.3",
-    "vite": "^7.3.5"
+    "vite": "^8.4.2"
   },
   "engines": {
     "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
