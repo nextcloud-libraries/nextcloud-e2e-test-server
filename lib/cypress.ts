@@ -5,9 +5,8 @@
  */
 
 import type { RunExecOptions, RunExecResult } from './docker/index.ts'
-import type { Selector } from './selectors/index.ts'
 
-import { getNc, restoreState, runCommand, runOccCommand, saveState } from './commands/index.ts'
+import { restoreState, runCommand, runOccCommand, saveState } from './commands/index.ts'
 import { login, logout } from './commands/sessions.ts'
 import { createRandomUser, createUser, deleteUser, enableUser, getUserData, listUsers, modifyUser } from './commands/users.ts'
 import { User } from './User.ts'
@@ -16,14 +15,6 @@ declare global {
 	// eslint-disable-next-line @typescript-eslint/no-namespace -- required to augment the Cypress.Chainable interface
 	namespace Cypress {
 		interface Chainable {
-			/**
-			 * Get an element from the Nextcloud selector set.
-			 *
-			 * @example cy.getNc(FileList)
-			 *          cy.getNc(FileRow, { id: fileInfo.id })
-			 */
-			getNc(selector: Selector, args?: object): Cypress.Chainable<JQuery<HTMLElement>>
-
 			/**
 			 * Login on a Nextcloud instance
 			 */
@@ -129,7 +120,6 @@ declare global {
  *          Cypress.Commands.add('login', login)
  */
 export function addCommands() {
-	Cypress.Commands.add('getNc', getNc)
 	Cypress.Commands.add('login', login)
 	Cypress.Commands.add('logout', logout)
 	Cypress.Commands.add('createRandomUser', createRandomUser)

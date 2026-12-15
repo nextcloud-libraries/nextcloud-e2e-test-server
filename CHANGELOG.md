@@ -6,6 +6,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.7.0 - UNRELEASED
+### Breaking changes
+The Cypress selectors provided by the package were deprecated since v0.4.0 and are now removed.
+Instead use role based selectors like `cy.findByRole` from `@testing-library/cypress`.
+
 ## v0.6.1 - 2026-09-15
 ### Fixed
 * fix(docker): properly copy nextcloud log \([#1101](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1101)\)

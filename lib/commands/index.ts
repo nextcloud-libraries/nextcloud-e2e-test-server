@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-export * from './getNc.ts'
 export * from './sessions.ts'
 export * from './users.ts'
 export * from './state.ts'
