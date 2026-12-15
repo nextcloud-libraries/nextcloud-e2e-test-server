@@ -6,13 +6,31 @@
 import { createLibConfig } from '@nextcloud/vite-config'
 import { join } from 'node:path'
 
+// The declaration bundler only supports ES modules, so the CommonJS build runs as a separate pass
+const isCommonJS = process.env.LIBRARY_FORMAT === 'cjs'
+
 export default createLibConfig({
-	index: join(__dirname, 'lib/index.ts'),
-	commands: join(__dirname, 'lib/commands/index.ts'),
-	selectors: join(__dirname, 'lib/selectors/index.ts'),
-	docker: join(__dirname, 'lib/docker/index.ts'),
-	cypress: join(__dirname, 'lib/cypress.ts'),
-	playwright: join(__dirname, 'lib/playwright.ts'),
+	index: join(import.meta.dirname, 'lib/index.ts'),
+	commands: join(import.meta.dirname, 'lib/commands/index.ts'),
+	selectors: join(import.meta.dirname, 'lib/selectors/index.ts'),
+	docker: join(import.meta.dirname, 'lib/docker/index.ts'),
+	cypress: join(import.meta.dirname, 'lib/cypress.ts'),
+	playwright: join(import.meta.dirname, 'lib/playwright.ts'),
 }, {
-	libraryFormats: ['es', 'cjs'],
+	libraryFormats: [isCommonJS ? 'cjs' : 'es'],
+	DtsPluginOptions: isCommonJS ? false : { vue: false },
+	nodeExternalsOptions: {
+		// Only used for types, which must not be bundled into the declarations
+		include: ['playwright'],
+	},
+	config: {
+		build: {
+			emptyOutDir: !isCommonJS,
+			rolldownOptions: {
+				output: {
+					chunkFileNames: `chunks/[name]-[hash].${isCommonJS ? 'cjs' : 'mjs'}`,
+				},
+			},
+		},
+	},
 })
