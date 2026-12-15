@@ -29,11 +29,6 @@
       "import": "./dist/commands.mjs",
       "require": "./dist/commands.cjs"
     },
-    "./selectors": {
-      "types": "./dist/selectors.d.mts",
-      "import": "./dist/selectors.mjs",
-      "require": "./dist/selectors.cjs"
-    },
     "./docker": {
       "types": "./dist/docker.d.mts",
       "import": "./dist/docker.mjs",

@@ -12,7 +12,6 @@ const isCommonJS = process.env.LIBRARY_FORMAT === 'cjs'
 export default createLibConfig({
 	index: join(import.meta.dirname, 'lib/index.ts'),
 	commands: join(import.meta.dirname, 'lib/commands/index.ts'),
-	selectors: join(import.meta.dirname, 'lib/selectors/index.ts'),
 	docker: join(import.meta.dirname, 'lib/docker/index.ts'),
 	cypress: join(import.meta.dirname, 'lib/cypress.ts'),
 	playwright: join(import.meta.dirname, 'lib/playwright.ts'),
