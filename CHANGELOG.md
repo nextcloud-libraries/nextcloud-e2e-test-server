@@ -6,10 +6,27 @@
 
 All notable changes to this project will be documented in this file.
 
-## v0.7.0 - UNRELEASED
+## v0.7.0 - 2026-12-15
 ### Breaking changes
 The Cypress selectors provided by the package were deprecated since v0.4.0 and are now removed.
+This removes the `@nextcloud/e2e-test-server/selectors` export and the `cy.getNc` command.
 Instead use role based selectors like `cy.findByRole` from `@testing-library/cypress`.
+
+### Added
+* feat: use the rootless Podman socket if there is no Docker socket \([#1156](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1156)\)
+
+### Fixed
+* fix: allow the container to read bind mounts on SELinux hosts \([#1155](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1155)\)
+
+### Changed
+* chore!: remove selectors from package \([#1169](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1169)\)
+* build: migrate to Vite 8 and `@nextcloud/vite-config` 3, type declarations are now shipped as `.d.mts` \([#1166](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1166)\)
+* test: the viewer is part of the server since Nextcloud 36 \([#1157](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1157)\)
+* ci: update all workflow templates from organization template repository \([#1127](https://github.com/nextcloud-libraries/nextcloud-e2e-test-server/pull/1127)\)
+* Updated dependencies
+  * Bump `fast-xml-parser` to 5.12.1
+  * Bump `tar-stream` to 3.3.0
+  * Bump `wait-on` to 9.5.1
 
 ## v0.6.1 - 2026-09-15
 ### Fixed
